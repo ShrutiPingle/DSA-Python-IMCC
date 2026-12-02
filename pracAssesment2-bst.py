@@ -28,7 +28,7 @@ class bst:
       print(root.data,end=" ")
       self.inorder(root.right)
 
-  def findmax(self):
+  def findmin(self):
     if self.root is None:
       return None
     temp=self.root
@@ -47,11 +47,8 @@ class bst:
   def cnt_abve_50(self,root):
     if root is None:
       return 0
-    if root.data>50:
-      cnt=1
-    else:
-      cnt=0
-    return(cnt+ self.cnt_abve_50(root.left)+self.cnt_abve_50(root.right))
+    cnt=1 if root.data>50 else 0
+    return(cnt+self.cnt_abve_50(root.left)+self.cnt_abve_50(root.right))
 
   def search(self,key):
     temp=self.root
@@ -80,3 +77,12 @@ b1.insert(10)
 b1.insert(20)
 b1.insert(30)
 b1.insert(40)
+b1.insert(60)
+b1.insert(70)
+
+b1.inorder(b1.root)
+
+print(f"\nmax:{b1.findmax()}")
+print(f"min:{b1.findmin()}")
+
+print(f"count above 50:{b1.cnt_abve_50(b1.root)}")
