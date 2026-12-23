@@ -5,13 +5,12 @@ num=int(input("enter no. of elements: "))
 for i in range(num):
     n=int(input(f"enter no.{i+1}: "))
     arr.append(n)
-
 cnt1=0
 cnt2=0
 
 def partition(arr,low,high):
   global cnt1,cnt2
-  cnt+=1
+  cnt1+=1
   pivot=arr[low]
   i=low+1
   j=high
@@ -39,5 +38,5 @@ def Qsort(arr,low,high):
 print("Og array:",arr)
 Qsort(arr,0,len(arr)-1)
 print("sorted array:",arr)
-print("No.of partitions:",cnt1)
-print("No.of swaps:",cnt2)
+print("no.of partitions:",cnt1)
+print("no.of swaps:",cnt2)
