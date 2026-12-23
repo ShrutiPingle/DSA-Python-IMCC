@@ -1,11 +1,17 @@
+#Q2
 arr=[]
-num=int(input("Qucik sort||enter no. of elements: "))
+num=int(input("enter no. of elements: "))
 
 for i in range(num):
     n=int(input(f"enter no.{i+1}: "))
     arr.append(n)
 
+cnt1=0
+cnt2=0
+
 def partition(arr,low,high):
+  global cnt1,cnt2
+  cnt+=1
   pivot=arr[low]
   i=low+1
   j=high
@@ -16,9 +22,12 @@ def partition(arr,low,high):
       j=j-1
     if i < j:
       arr[i],arr[j]=arr[j],arr[i]
+      cnt2+=1
     else:
       break
-  arr[low],arr[j]=arr[j],arr[low]
+  if low!=j:
+    arr[low],arr[j]=arr[j],arr[low]
+    cnt2+=1
   return j
 
 def Qsort(arr,low,high):
@@ -27,48 +36,8 @@ def Qsort(arr,low,high):
         Qsort(arr,low,p-1)
         Qsort(arr,p+1,high)
 
-print("Original array:",arr)
+print("Og array:",arr)
 Qsort(arr,0,len(arr)-1)
-print("Sorted array:",arr)
-
-#Q3
-
-arr2=[]
-num=int(input("Bubble sort & binary search||enter no. of elements: "))
-
-for i in range(num):
-    n=int(input(f"enter no.{i+1}: "))
-    arr2.append(n)
-
-def Bsort(arr):
-  n=len(arr)
-  for i in range(n):
-    for j in range(0,n-i-1):
-      if arr[j]>arr[j+1]:
-        temp=arr[j]
-        arr[j]=arr[j+1]
-        arr[j+1]=temp
-  return arr
-
-def binaryS(arr,key):
-  low=0
-  high=len(arr)-1
-  while low<=high:
-    mid=(low+high)//2
-    if arr[mid]==key:
-        return mid
-    elif arr[mid]<key:
-        low=mid+1
-    else:
-        high=mid-1
-  return -1
-
-print("Og array:",arr2)
-Bsort(arr2)
-print("Bubble sorted array:",arr2)
-key=int(input("enter element to search: "))
-res=binaryS(arr2,key)
-if res != -1:
-  print("element found at position:",res+1)
-else:
-  print("element not found")
+print("sorted array:",arr)
+print("No.of partitions:",cnt1)
+print("No.of swaps:",cnt2)
