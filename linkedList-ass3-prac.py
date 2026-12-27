@@ -53,6 +53,14 @@ class sll:
       prev.next=temp.next
       temp=None
 
+  def search(self,key):
+    temp=self.head
+    while temp and temp.data!=key:
+      temp=temp.next
+    if temp:
+      print(f"{key found}")
+      return
+
 sl=sll()
 
 sl.append(10)
