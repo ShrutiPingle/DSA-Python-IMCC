@@ -28,7 +28,7 @@ class stack:
       return
     temp=self.top
     while temp:
-      print(temp.data,end="<-")
+      print(temp.data,end="->")
       temp=temp.next
     print()
 
