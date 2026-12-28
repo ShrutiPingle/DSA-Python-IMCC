@@ -63,7 +63,23 @@ class bst:
     if rt is None:
       print("BST EMPTY")
       return
-    
+    arr=[]
+    cnt=0
+    level=0
+    arr.append(rt)
+    while(cnt<len(arr)):
+      node_cnt=len(arr)-cnt
+      print("level:",level,end="= ")
+      for i in range(node_cnt):
+        temp=arr[cnt]
+        cnt+=1
+        print(temp.data,end=" ")
+        if temp.left:
+          arr.append(temp.left)
+        if temp.right:
+          arr.append(temp.right)
+      level+=1
+        
 
 b1=bst()
 
@@ -84,3 +100,4 @@ print("searching: ",b1.search(55))
 b1.cnt_leaf_nodes(b1.root)
 print("TOtal leaf nodes:", b1.cnt)
 
+b1.level_order_disp(b1.root)
