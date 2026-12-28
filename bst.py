@@ -104,7 +104,7 @@ class bst:
         level=0
         arr.append(rt)
         while(cnt<len(arr)):
-            node_cnt=len(arr)-cnt           #no.of nodes on the current level
+            node_cnt=len(arr)-cnt         #no.of nodes on the current level
             print("level:",level,"=", end=" ")
             for i in range(node_cnt):
                 temp=arr[cnt]

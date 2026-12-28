@@ -7,6 +7,7 @@ class node:
 class bst:
   def __init__(self):
     self.root=None
+    self.cnt=0
 
   def insert(self,val):
     self.root=self.insert_node(self.root,val)
@@ -49,6 +50,21 @@ class bst:
         temp=temp.right
     return False
 
+  def cnt_leaf_nodes(self,rt):
+    if rt is None:
+      return
+    else:
+      self.cnt_leaf_nodes(rt.left)
+      if rt.left is None and rt.right is None:
+        self.cnt+=1
+      self.cnt_leaf_nodes(rt.right)
+
+  def level_order_disp(self,rt):
+    if rt is None:
+      print("BST EMPTY")
+      return
+    
+
 b1=bst()
 
 b1.insert(50)
@@ -63,5 +79,8 @@ print()
 # print()
 # b1.postorder(b1.root)
 
-print("searching: "b1.search(55))
+print("searching: ",b1.search(55))
+
+b1.cnt_leaf_nodes(b1.root)
+print("TOtal leaf nodes:", b1.cnt)
 
