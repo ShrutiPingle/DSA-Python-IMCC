@@ -24,18 +24,44 @@ class bst:
     if root:
       self.inorder(root.left)
       print(root.data,end=" ")
-      self.inorder(root,right)
+      self.inorder(root.right)
 
   def preorder(self,root):
     if root:
       print(root.data,end=" ")
       self.preorder(root.left)
-      self.preorder(root,right)
+      self.preorder(root.right)
 
   def postorder(self,root):
     if root:
       self.postorder(root.left)
-      self.postorder(root,right)  
+      self.postorder(root.right)  
       print(root.data,end=" ")  
 
-  def
+  def search(self,key):
+    temp=self.root
+    while temp:
+      if temp.data==key:
+        return True
+      elif key<temp.data:
+        temp=temp.left
+      else:
+        temp=temp.right
+    return False
+
+b1=bst()
+
+b1.insert(50)
+b1.insert(30)
+b1.insert(55)
+b1.insert(20)
+b1.insert(40)
+
+b1.inorder(b1.root)
+print()
+# b1.preorder(b1.root)
+# print()
+# b1.postorder(b1.root)
+
+print("searching: "b1.search(55))
+
